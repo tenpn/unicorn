@@ -49,11 +49,11 @@ The number on the weather screen: the highest hourly chance of rain still ahead 
 _Avoid_: Daily chance of rain, rain today
 
 **Flipped mode**:
-The whole display turned 180°, status indicators and all, for when the board is the other way up. B toggles it while the carousel is showing. It is one of the preferences, so it survives resets.
+The whole display turned 180°, status indicators and all, for when the board is the other way up. C toggles it while the carousel is showing. It also swaps the paired buttons, so each one keeps its job by where it sits rather than by its label. It is one of the preferences, so it survives resets.
 _Avoid_: Rotation, upside down, inverted
 
 **Preferences**:
-The settings the buttons change while the carousel is showing: brightness, how long each screen stays, and flipped mode. They are remembered across resets.
+The settings the buttons change while the carousel is showing: brightness (A brighter, B dimmer), how long each screen stays (volume up longer, sleep shorter), and flipped mode (C). They are remembered across resets.
 _Avoid_: Settings, config
 
 **Recovery reset**:

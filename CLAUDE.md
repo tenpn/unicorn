@@ -20,7 +20,8 @@ Run it as `.venv/bin/python tools.py {upload,run,dump} [--port PORT]`. It's a wr
 
 Related behaviour on the board:
 
-- When `WATCHDOG_ENABLED = False`, or A is held at boot, the watchdog is off and so is the hourly `RESET_INTERVAL` reset (dev mode).
+- When `WATCHDOG_ENABLED = False`, the watchdog is off and so is the hourly `RESET_INTERVAL` reset (dev mode).
+- The volume down and brightness down buttons are broken on this board, so don't give them anything to do. Brightness up works but is deliberately unused, because A and B handle brightness.
 - The watchdog and the hourly reset are both off in the copy the board normally runs. They were a fallback for heap fragmentation, but the board runs for days without fragmentation building up. The code stays in case they're needed again.
 - Unexpected exceptions get appended to `crash.txt` (`CRASH_LOG` in `lifecycle.py`). A scheduled reset isn't a crash, so it doesn't write anything there. A recovery reset (after `MAX_FETCH_FAILURES` failed fetches in a row) isn't a crash either, but it is logged, with a `recovery reset:` line and the wifi state above the last traceback.
 - Preferences (brightness, screen pause, flipped mode) live in `prefs.json` on the board (`prefs.py`). `upload` only copies `.py` files, so they survive uploads.

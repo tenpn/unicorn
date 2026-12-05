@@ -4,9 +4,8 @@ import machine
 # set before display.py creates the PicoGraphics framebuffer, as it used to be
 machine.freq(200000000)
 
-from galactic import GalacticUnicorn
 from network_manager import NetworkManager
-from display import gu, BLUE, RED, GREEN, ORANGE
+from display import BLUE, RED, GREEN, ORANGE
 from lifecycle import start_watchdog, watchdog_running, feed_watchdog, sleep_ms_fed, log_crash, reset_after
 from status import status_handler, draw_fetch_status, largest_free_block, frag_y, MAX_FETCH_FAILURES
 from carousel import show_screens
@@ -28,7 +27,7 @@ FETCH_STATUS_HOLD_MS = 500
 RESET_INTERVAL = 60*60*1000
 
 # hardware watchdog resets the board if we hang or crash without feeding it.
-# rp2040 max timeout is ~8.3s. hold A at boot to disable it (eg for REPL work)
+# rp2040 max timeout is ~8.3s.
 WATCHDOG_ENABLED = False
 WATCHDOG_TIMEOUT_MS = 8000
 
@@ -80,7 +79,7 @@ def wifi_state() -> str:
   return state
 
 def main() -> None:
-  if WATCHDOG_ENABLED and not gu.is_pressed(GalacticUnicorn.SWITCH_A):
+  if WATCHDOG_ENABLED:
     start_watchdog(WATCHDOG_TIMEOUT_MS)
   else:
     print("watchdog and scheduled reset disabled")

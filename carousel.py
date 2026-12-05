@@ -7,6 +7,8 @@ from prefs import prefs, save_prefs
 import time
 import math
 import gc
+# flipped changes at runtime, so read it as display.flipped rather than importing the name
+import display
 
 # how long each screen stays after sliding in. the volume up/sleep buttons change it
 SCREEN_PAUSE_DURATION: int = prefs["pause"]
@@ -16,30 +18,35 @@ brightness_btn_prev = 0
 speed_btn_prev = 0
 flip_btn_prev = False
 
+def pressed_direction(top: int, bottom: int) -> int:
+  """1 if the button on top as you look at the board is pressed, -1 if the one
+  below it is. top and bottom are the switches' places unflipped; flipped mode
+  swaps them, so a button's job follows where it is, not its label"""
+  if display.flipped:
+    top, bottom = bottom, top
+  return 1 if gu.is_pressed(top) else -1 if gu.is_pressed(bottom) else 0
+
 def handle_buttons() -> None:
-  """brightness up/down change brightness. volume up/sleep lengthen/shorten SCREEN_PAUSE_DURATION.
-  B toggles flipped mode"""
+  """A/B brighten/dim. volume up/sleep lengthen/shorten SCREEN_PAUSE_DURATION.
+  both pairs swap in flipped mode. C toggles flipped mode. volume down and
+  brightness down are broken on this board, and brightness up is left unused"""
   global SCREEN_PAUSE_DURATION, brightness_btn_prev, speed_btn_prev, flip_btn_prev
 
-  brightness_btn = 1 if gu.is_pressed(GalacticUnicorn.SWITCH_BRIGHTNESS_UP) \
-    else -1 if gu.is_pressed(GalacticUnicorn.SWITCH_BRIGHTNESS_DOWN) \
-    else 0
+  brightness_btn = pressed_direction(GalacticUnicorn.SWITCH_A, GalacticUnicorn.SWITCH_B)
   if brightness_btn != brightness_btn_prev and brightness_btn != 0:
     gu.adjust_brightness(0.1 * brightness_btn)
     prefs["brightness"] = gu.get_brightness()
     save_prefs()
   brightness_btn_prev = brightness_btn
 
-  speed_btn = 1 if gu.is_pressed(GalacticUnicorn.SWITCH_VOLUME_UP) \
-    else -1 if gu.is_pressed(GalacticUnicorn.SWITCH_SLEEP) \
-    else 0
+  speed_btn = pressed_direction(GalacticUnicorn.SWITCH_VOLUME_UP, GalacticUnicorn.SWITCH_SLEEP)
   if speed_btn != speed_btn_prev and speed_btn != 0:
     SCREEN_PAUSE_DURATION = max(0, SCREEN_PAUSE_DURATION + speed_btn)
     prefs["pause"] = SCREEN_PAUSE_DURATION
     save_prefs()
   speed_btn_prev = speed_btn
 
-  flip_btn = gu.is_pressed(GalacticUnicorn.SWITCH_B)
+  flip_btn = gu.is_pressed(GalacticUnicorn.SWITCH_C)
   if flip_btn and not flip_btn_prev:
     toggle_flipped()
   flip_btn_prev = flip_btn

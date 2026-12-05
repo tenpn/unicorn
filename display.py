@@ -18,7 +18,7 @@ gu = GalacticUnicorn()
 
 gu.set_brightness(prefs["brightness"])
 
-# flipped mode turns the whole display 180°. B toggles it in the carousel
+# flipped mode turns the whole display 180°. C toggles it in the carousel
 flipped: bool = prefs["flipped"]
 
 def toggle_flipped() -> None:
