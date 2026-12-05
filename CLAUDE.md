@@ -21,8 +21,9 @@ Run it as `.venv/bin/python tools.py {upload,run,dump} [--port PORT]`. It's a wr
 Related behaviour on the board:
 
 - When `WATCHDOG_ENABLED = False`, or A is held at boot, the watchdog is off and so is the hourly `RESET_INTERVAL` reset (dev mode).
-- The watchdog and the hourly reset should both be on in the copy the board normally runs.
-- Unexpected exceptions get appended to `crash.txt` (`CRASH_LOG` in `lifecycle.py`). A scheduled reset isn't a crash, so it doesn't write anything there.
+- The watchdog and the hourly reset are both off in the copy the board normally runs. They were a fallback for heap fragmentation, but the board runs for days without fragmentation building up. The code stays in case they're needed again.
+- Unexpected exceptions get appended to `crash.txt` (`CRASH_LOG` in `lifecycle.py`). A scheduled reset isn't a crash, so it doesn't write anything there. A recovery reset (after `MAX_FETCH_FAILURES` failed fetches in a row) isn't a crash either, but it is logged, with a `recovery reset:` line and the wifi state above the last traceback.
+- Preferences (brightness, screen pause, flipped mode) live in `prefs.json` on the board (`prefs.py`). `upload` only copies `.py` files, so they survive uploads.
 
 ## Type annotations
 
@@ -61,6 +62,7 @@ Domain terms (Screen, Carousel, Info, Connection status, Heap status) are define
 - `main.py`: watchdog toggle, fetching Info, the main loop and the top-level crash handler
 - `display.py`: `graphics`, `gu`, pens and easing. Everything else imports these from here
 - `lifecycle.py`: the watchdog, crash log and resets
+- `prefs.py`: loads and saves the preferences
 - `screens.py`: one `draw_*` function per screen, and the `SCREENS` list
 - `carousel.py`: cycles through the screens and handles the buttons
 - `status.py`: connection status and heap status

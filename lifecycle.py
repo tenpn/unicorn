@@ -32,7 +32,9 @@ def sleep_ms_fed(ms: int) -> None:
     feed_watchdog()
     time.sleep_ms(100)
 
-def log_crash(e: Exception) -> None:
+def log_crash(e: Exception, note: str = "") -> None:
+  """append e to the crash log. note goes on its own line above the
+  traceback, eg to mark a recovery reset, which isn't a crash"""
   try:
     gc.collect()
     try:
@@ -44,6 +46,8 @@ def log_crash(e: Exception) -> None:
       return
     with open(CRASH_LOG, "a") as f:
       f.write(f"--- localtime {time.localtime()} uptime {time.ticks_ms()}ms mem {gc.mem_free()}\n")
+      if note:
+        f.write(f"{note}\n")
       sys.print_exception(e, f)
   except Exception as log_e:
     print(f"couldn't write crash log: {log_e}")

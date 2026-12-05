@@ -1,5 +1,6 @@
 from galactic import GalacticUnicorn
 from picographics import PicoGraphics, DISPLAY_GALACTIC_UNICORN
+from prefs import prefs, save_prefs
 import math
 import micropython
 
@@ -15,14 +16,16 @@ graphics = PicoGraphics(display=DISPLAY_GALACTIC_UNICORN)
 # create our GalacticUnicorn object
 gu = GalacticUnicorn()
 
-gu.set_brightness(0.5)
+gu.set_brightness(prefs["brightness"])
 
 # flipped mode turns the whole display 180°. B toggles it in the carousel
-flipped = False
+flipped: bool = prefs["flipped"]
 
 def toggle_flipped() -> None:
   global flipped
   flipped = not flipped
+  prefs["flipped"] = flipped
+  save_prefs()
 
 @micropython.viper
 def _reverse_pixels(buf: object) -> object:

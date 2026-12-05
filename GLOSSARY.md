@@ -49,8 +49,16 @@ The number on the weather screen: the highest hourly chance of rain still ahead 
 _Avoid_: Daily chance of rain, rain today
 
 **Flipped mode**:
-The whole display turned 180°, status indicators and all, for when the board is the other way up. B toggles it while the carousel is showing. It lasts until the board resets.
+The whole display turned 180°, status indicators and all, for when the board is the other way up. B toggles it while the carousel is showing. It is one of the preferences, so it survives resets.
 _Avoid_: Rotation, upside down, inverted
+
+**Preferences**:
+The settings the buttons change while the carousel is showing: brightness, how long each screen stays, and flipped mode. They are remembered across resets.
+_Avoid_: Settings, config
+
+**Recovery reset**:
+A reset the board does on purpose after it has failed to fetch Info several times in a row, because a fresh start reliably brings it back. It is logged so it can be traced later, but it is not a crash.
+_Avoid_: Crash, reboot loop
 
 **Simulator**:
 A window on the Mac that draws screens the way the display would, so they can be iterated on without the board.

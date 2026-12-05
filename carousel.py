@@ -3,12 +3,13 @@ from display import graphics, gu, show, toggle_flipped, lerp, ease_in, BLACK, DA
 from screens import todays_screens, SCREEN_SCROLL_DURATION
 from status import mem_used_y, draw_heap_status
 from lifecycle import feed_watchdog
+from prefs import prefs, save_prefs
 import time
 import math
 import gc
 
 # how long each screen stays after sliding in. the volume up/sleep buttons change it
-SCREEN_PAUSE_DURATION = 12
+SCREEN_PAUSE_DURATION: int = prefs["pause"]
 
 # last frame's button directions, so a press acts once rather than every frame it's held
 brightness_btn_prev = 0
@@ -25,6 +26,8 @@ def handle_buttons() -> None:
     else 0
   if brightness_btn != brightness_btn_prev and brightness_btn != 0:
     gu.adjust_brightness(0.1 * brightness_btn)
+    prefs["brightness"] = gu.get_brightness()
+    save_prefs()
   brightness_btn_prev = brightness_btn
 
   speed_btn = 1 if gu.is_pressed(GalacticUnicorn.SWITCH_VOLUME_UP) \
@@ -32,6 +35,8 @@ def handle_buttons() -> None:
     else 0
   if speed_btn != speed_btn_prev and speed_btn != 0:
     SCREEN_PAUSE_DURATION = max(0, SCREEN_PAUSE_DURATION + speed_btn)
+    prefs["pause"] = SCREEN_PAUSE_DURATION
+    save_prefs()
   speed_btn_prev = speed_btn
 
   flip_btn = gu.is_pressed(GalacticUnicorn.SWITCH_B)

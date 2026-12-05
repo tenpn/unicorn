@@ -64,6 +64,21 @@ def fetch_info(url: str) -> dict:
     info_req.close()
     feed_watchdog()
 
+def wifi_state() -> str:
+  """for the crash log, to tell a wifi drop from an unreachable server"""
+  try:
+    import network
+    wlan = network.WLAN(network.STA_IF)
+    state = f"wifi connected {wlan.isconnected()} status {wlan.status()}"
+  except Exception as e:
+    return f"wifi state unknown: {e}"
+  try:
+    state += f" rssi {wlan.status('rssi')}"
+  except Exception:
+    # rssi isn't available while disconnected
+    pass
+  return state
+
 def main() -> None:
   if WATCHDOG_ENABLED and not gu.is_pressed(GalacticUnicorn.SWITCH_A):
     start_watchdog(WATCHDOG_TIMEOUT_MS)
@@ -103,7 +118,8 @@ def main() -> None:
       print(f"fetch failed ({fetch_failures}/{MAX_FETCH_FAILURES}): {e}")
       if fetch_failures >= MAX_FETCH_FAILURES:
         draw_fetch_status(fetch_failures-1, RED)
-        log_crash(e)
+        # a recovery reset: not a crash, but logged so outages can be traced
+        log_crash(e, f"recovery reset: {fetch_failures} fetch failures in a row, {wifi_state()}")
         reset_after(FETCH_STATUS_HOLD_MS, "too many fetch failures")
       draw_fetch_status(fetch_failures-1, ORANGE)
       display_ms = FETCH_RETRY_INTERVAL
