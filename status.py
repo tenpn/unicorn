@@ -1,5 +1,5 @@
 from galactic import GalacticUnicorn
-from display import graphics, show, BLACK, YELLOW, RED, GREEN, ORANGE, DARKER_GREY, DIM_BLUE
+from display import graphics, show, BLACK, YELLOW, RED, GREEN, ORANGE, DARK_GREY_MARK, DIM_BLUE
 from lifecycle import feed_watchdog
 import time
 import gc
@@ -89,7 +89,7 @@ def draw_heap_status(mem_y: int, heap_frag_y: int) -> None:
   """heap status pixels in the right column. draw after the screen timer so
   they show over it"""
   # memory used
-  graphics.set_pen(DARKER_GREY)
+  graphics.set_pen(DARK_GREY_MARK)
   graphics.pixel(GalacticUnicorn.WIDTH-1, mem_y)
   # fragmentation, measured after each fetch. drawn last, so it wins if
   # it lands on the same pixel as memory used

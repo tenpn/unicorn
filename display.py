@@ -51,7 +51,6 @@ def show() -> None:
     gu.update(graphics)
 
 # pen colours to draw with
-DARKER_GREY = graphics.create_pen(8,8,8)
 DIM_BLUE = graphics.create_pen(5,5,16)
 DARK_GREY = graphics.create_pen(15,15,15)
 GREY = graphics.create_pen(50,50,50)

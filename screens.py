@@ -1,6 +1,6 @@
 from galactic import GalacticUnicorn
 from display import graphics, get_col_for_temp, \
-  BLACK, DARKER_GREY, DARK_GREY, DARK_GREY_MARK, DIM_ICY_BLUE, GREY, LIGHT_GREY, YELLOW, LIGHT_PURPLE, PURPLE, RED, GREEN, ORANGE, LIGHT_BLUE, DARK_BLUE, BLUE
+  BLACK, DARK_GREY, DARK_GREY_MARK, DIM_ICY_BLUE, GREY, LIGHT_GREY, YELLOW, LIGHT_PURPLE, PURPLE, RED, GREEN, ORANGE, LIGHT_BLUE, DARK_BLUE, BLUE
 import icons
 import math
 import time
@@ -354,7 +354,7 @@ def draw_fairy_lights(top: int, time_on_screen: float) -> None:
   for i in range(CHRISTMAS_COLUMNS // LIGHTS_SPACING):
     bulb_x = LIGHTS_SPACING // 2 + i * LIGHTS_SPACING
     # the wire droops between bulbs
-    graphics.set_pen(DARKER_GREY)
+    graphics.set_pen(GREY)
     graphics.pixel(bulb_x - 2, top)
     graphics.pixel(bulb_x - 1, top)
     graphics.pixel(bulb_x + 1, top)
